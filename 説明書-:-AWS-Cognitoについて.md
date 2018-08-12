@@ -24,11 +24,18 @@
   - 「Refresh token expiration (days)」に適当な期間を選択する（ここでは3）。
   - 「Generate client secret」のチェックを外す。
 5. 「Create app client」を選択する。
-6. 左横の「App client settings」を選択し、適切な設定をしていく。
+6. このとき「App client id」が表示されるのでメモしておく。
+7. 左横の「App client settings」を選択し、適切な設定をしていく。
   - 「Enabled Identity Providers」の「Cognito User Pool」を選択する。
   - 「Callback URL」に適切なURLを設定する（Androidアプリなら、アプリのURLを指定できるらしい）。
   - 「OAuth 2.0」の「Authorization code grant」と「email」, 「openid」を選択する。
-7. 「Save changes」を選択する。
-8. 左横の「Domain name」を選択し、適切な設定をしていく。
+8. 「Save changes」を選択する。
+9. 左横の「Domain name」を選択し、適切な設定をしていく。
   - 「Domain prefix」に適当な名前を選択する（ここではline-sc-tokyo-d-client）。
-9. 「Save changes」を選択する。
+10. 「Save changes」を選択する。
+
+こうすると、https://{{ domain prefix }}.auth.{{ region }}.amazoncognito.com 配下にエンドポイントが露出する。
+
+# JWTの取得方法
+
+1. https://{{ domain }}/login?response_type=token&client_id={{ client id }}&redirect_uri={{ redirect uri }}にアクセスする。

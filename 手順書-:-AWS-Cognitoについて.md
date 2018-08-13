@@ -38,4 +38,4 @@
 
 # JWTの取得方法
 
-1. https://{{ domain }}/login?response_type=token&client_id={{ client id }}&redirect_uri={{ redirect uri }}にアクセスする。
+1. https://{{ domain }}/login?response_type=code&client_id={{ client id }}&redirect_uri={{ redirect uri }}にアクセスする。

@@ -36,6 +36,12 @@
 
 こうすると、https://{{ domain prefix }}.auth.{{ region }}.amazoncognito.com 配下にエンドポイントが露出する。
 
-# JWTの取得方法
+# JSON Web Tokenの取得方法
 
 1. https://{{ domain }}/login?response_type=token&client_id={{ client id }}&redirect_uri={{ redirect uri }}にアクセスする。
+2. 認証する。
+3. 認証に成功すると、{{ redirect uri }}/#id_token={{ token }}&expires_in={{ expiration date }}&token_type=Bearerにリダイレクトする。
+
+# JSON Web Tokenの検証方法
+
+1. https://cognito-idp.{{ region }}.amazonaws.com/{{ userPoolId }}/.well-known/jwks.jsonを取得する。
